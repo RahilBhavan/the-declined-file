@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive credit policy replay that measures repayment evidence, review capacity, and selective labels in a synthetic loan cohort.">
+  <title>The Declined File | Credit policy replay</title>
+  <link rel="stylesheet" href="./web/styles.css">
+  <script type="module" src="./web/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#controls">Skip to replay controls</a>
+  <header class="masthead shell">
+    <span>Rahil Bhavan</span>
+    <span>Credit policy replay <span class="masthead-separator">/</span> Synthetic data</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">The Declined<br>File</h1>
+      <p>How much can you learn about an applicant pool when only funded loans can leave a repayment record?</p>
+    </section>
+
+    <noscript><p class="notice">Enable JavaScript to replay the cohort. The command-line replay and assumptions are in the project README.</p></noscript>
+
+    <section class="workspace" aria-labelledby="controls">
+      <form class="controls">
+        <h2 id="controls">Set the replay</h2>
+        <fieldset>
+          <legend>Cohort</legend>
+          <div class="choice">
+            <label><input type="radio" name="cohort" value="steady">Steady</label>
+            <label><input type="radio" name="cohort" value="stress" checked>Stress from week 5</label>
+          </div>
+        </fieldset>
+        <div class="control-row">
+          <label for="cutoff">Read at <output id="week-value" for="cutoff" aria-live="off">week 11</output></label>
+          <input type="range" id="cutoff" min="1" max="14" value="11">
+          <div class="range-ends" aria-hidden="true"><span>Week 1</span><span>Week 14</span></div>
+        </div>
+        <div class="control-row">
+          <label for="slots">Weekly review slots <output id="slot-value" for="slots" aria-live="off">8</output></label>
+          <input type="range" id="slots" min="0" max="25" value="8">
+          <div class="range-ends" aria-hidden="true"><span>0</span><span>25</span></div>
+        </div>
+        <div class="control-row">
+          <label for="policy">Inspect a policy</label>
+          <select id="policy">
+            <option value="tight">Tight</option>
+            <option value="middle" selected>Middle</option>
+            <option value="wide">Wide</option>
+          </select>
+          <p id="rule"></p>
+        </div>
+      </form>
+
+      <section class="exhibit" aria-labelledby="evidence-title">
+        <div class="exhibit-header">
+          <span id="case-caption" class="caption"></span>
+          <h2 id="evidence-title">The labels you can see</h2>
+          <p id="readout" class="readout" role="status"></p>
+        </div>
+        <div class="axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+        <dl class="rates">
+          <div class="rate" id="visible-rate">
+            <dt>Visible funded loans<span class="rate-kind">Lender record</span></dt>
+            <dd><div class="rate-track" aria-hidden="true"><div></div></div><strong></strong><small></small></dd>
+          </div>
+          <div class="rate" id="funded-rate">
+            <dt>All funded loans<span class="rate-kind">Simulator · at maturity</span></dt>
+            <dd><div class="rate-track" aria-hidden="true"><div></div></div><strong></strong><small></small></dd>
+          </div>
+          <div class="rate" id="cohort-rate">
+            <dt>All applicants<span class="rate-kind">Simulator · if funded</span></dt>
+            <dd><div class="rate-track" aria-hidden="true"><div></div></div><strong></strong><small></small></dd>
+          </div>
+        </dl>
+        <p id="book-caption" class="book-caption"></p>
+      </section>
+    </section>
+
+    <section class="comparison" aria-labelledby="compare-title">
+      <h2 id="compare-title">Give every policy the same review budget</h2>
+      <p>Changing the thresholds changes who gets funded, what fits in the queue, and whose outcomes become visible. The simulated financial comparison includes eventual outcomes for applications that have arrived by the selected week.</p>
+      <table id="comparison-table">
+        <caption>Policy outcomes for the selected cohort and week</caption>
+        <colgroup><col class="metric-column"><col><col><col></colgroup>
+        <thead><tr><th scope="col">Metric</th><th scope="col" data-policy="tight">Tight</th><th scope="col" data-policy="middle">Middle</th><th scope="col" data-policy="wide">Wide</th></tr></thead>
+        <tbody id="observed-table"></tbody>
+        <tbody id="oracle-table"></tbody>
+      </table>
+      <p class="footnote">A false decline in this experiment is a declined applicant the simulator says would repay, divided by all simulated repayers. Contribution is assumed repayment margin less default losses, before overhead and review costs.</p>
+    </section>
+
+    <details class="files">
+      <summary>Inspect example files</summary>
+      <p>The ledger shows the first case in each evidence state under the selected policy. An unfunded application never gets an individual repayment label.</p>
+      <dl id="files-list" class="file-list"></dl>
+    </details>
+    <details class="files">
+      <summary>Read the model assumptions</summary>
+      <p>Each cohort has 70 arrivals per week for eight weeks. Funded loans reveal an outcome six weeks later. In the stress experiment, applicants arriving from week 5 onward receive a 9.5 percentage point increase in simulated default probability. Applicant scores and review signals come from the same draws in both environments.</p>
+      <p>Reviewed applicants are queued by score, then by arrival order. Loans in the review band that overflow the budget are declined. The simulator assumes a repaid loan generates 8.5% margin on principal and a default loses 50% of principal. These are experiment settings for hypothetical loans.</p>
+      <p><a href="https://doi.org/10.1145/3097983.3098066">Read about the selective labels problem</a></p>
+    </details>
+  </main>
+
+  <footer class="shell page-footer">The Declined File uses synthetic applicants and hypothetical loan economics.</footer>
+</body>
+</html>
