@@ -46,3 +46,5 @@ This log records the choices that affect the experiment, its interpretation, and
 | Store reproducible result JSON, executable assertions and representative renders. | Results, assumptions and exact screenshot bytes can be audited without guessing at narrative figures. | [Verification record](verification.md) and content hashes. |
 | Use a small hosted workflow based on the two matching local Node.js checks. | No service, secrets, browser install or shared dependency is needed for the core regression gate. Browser proof uses an existing Chromium/Playwright installation. | [.github/workflows/check.yml](../.github/workflows/check.yml). |
 | Keep the code license undecided and include the font licenses. | Project licensing was unspecified. Third-party font rights and attribution remain explicit. | [License note](../README.md#license). |
+
+The optional Chromium check lives in `scripts/`, outside Node’s automatic test discovery. This keeps both the documented command and plain `node --test` dependency-free.

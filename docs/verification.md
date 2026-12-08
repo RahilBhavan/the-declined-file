@@ -17,7 +17,7 @@ Eight Node.js tests passed. They include a hand-calculated six-file case, decisi
 The optional browser verification uses a local, isolated static server on an ephemeral port. Set `PLAYWRIGHT_MODULE` to the existing Playwright package path if it is outside this repository. Set `CHROMIUM` to the browser executable if needed. An optional `BROWSER_OUTPUT` directory saves the captures.
 
 ```sh
-PLAYWRIGHT_MODULE=/path/to/node_modules/playwright CHROMIUM=/path/to/chromium node test/browser.mjs
+PLAYWRIGHT_MODULE=/path/to/node_modules/playwright CHROMIUM=/path/to/chromium node scripts/browser.mjs
 ```
 
 The browser check passed at 320×844, 390×844, 768×900 and 1280×900. It checked horizontal fit, fonts, axis and bar widths, the observed and fully matured default rates for all three policies, contrast on the four solid text pairs, keyboard focus and use of both sliders, cohort switching, the policy selector, opening a file example and the absence of a reveal week on that declined file. It drove the week without labels, fully matured week and zero-review state. The browser ran in reduced-motion mode. No page errors or failed resource responses were observed.
