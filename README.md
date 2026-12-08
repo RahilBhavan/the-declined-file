@@ -1,5 +1,7 @@
 # The Declined File: credit policies shape the repayment labels they can see
 
+
+**Live:** https://rahilbhavan.github.io/the-declined-file/
 ![The synthetic stressed cohort at week 11 under the Middle policy. The lender sees 16 defaults among 185 funded loans with labels (8.6%). The simulator counts 34 defaults among all 295 funded loans at maturity (11.5%) and 90 potential defaults across all 560 applicants (16.1%).](docs/replay.png)
 
 The Declined File replays three credit policies against paired fictional applicants. Move the observation week, change the shared review capacity, or switch to a stressed cohort and see which outcomes the lender can observe. A separate simulator view shows hidden outcomes, funded loss and false declines.

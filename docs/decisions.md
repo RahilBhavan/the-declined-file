@@ -48,3 +48,11 @@ This log records the choices that affect the experiment, its interpretation, and
 | Keep the code license undecided and include the font licenses. | Project licensing was unspecified. Third-party font rights and attribution remain explicit. | [License note](../README.md#license). |
 
 The optional Chromium check lives in `scripts/`, outside Node’s automatic test discovery. This keeps both the documented command and plain `node --test` dependency-free.
+
+## GitHub delivery
+
+This is a public repository under RahilBhavan so the project can be reviewed and run as a standalone portfolio case. The implementation and review used separate AI agent passes.
+
+GitHub Pages serves the root of main because index.html, web/, and the shared src/ simulator already use relative paths that work on the project URL.
+
+The published HTML, CSS, browser entry point, and shared simulator matched the reviewed source bytes over HTTPS. JavaScript module requests returned a JavaScript content type.
